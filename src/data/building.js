@@ -163,9 +163,9 @@ export const LAYOUTS = {
 
 // ----- Units for sale -------------------------------------------------------
 export const UNIT_TYPES = {
-  A:  { type: '2 BHK', facing: 'West',  carpet: 88,  bedrooms: 2, baths: 2, basePrice: 245000 },
-  B:  { type: '2 BHK', facing: 'East',  carpet: 88,  bedrooms: 2, baths: 2, basePrice: 252000 },
-  PH: { type: '3 BHK Penthouse', facing: 'Panoramic', carpet: 352, bedrooms: 3, baths: 2, basePrice: 1150000 },
+  A:  { type: '2 BHK', facing: 'West',  carpet: 88,  bedrooms: 2, baths: 2, basePrice: 11500000 },
+  B:  { type: '2 BHK', facing: 'East',  carpet: 88,  bedrooms: 2, baths: 2, basePrice: 11800000 },
+  PH: { type: '3 BHK Penthouse', facing: 'Panoramic', carpet: 352, bedrooms: 3, baths: 2, basePrice: 52000000 },
 };
 
 // Deterministic "sold / reserved / available" so the demo looks realistic.
@@ -177,7 +177,7 @@ function unitsFor(level, layout) {
   return keys.map((k, i) => {
     const t = UNIT_TYPES[k];
     // Higher floors cost a little more.
-    const price = Math.round((t.basePrice * (1 + level * 0.018)) / 1000) * 1000;
+    const price = Math.round((t.basePrice * (1 + level * 0.018)) / 100000) * 100000;
     return {
       id: `${level}${k}`,
       key: k,
@@ -203,32 +203,31 @@ export const FLOORS = Array.from({ length: TOTAL_FLOORS }, (_, level) => {
 });
 
 export const BUILDING = {
-  name: 'Skyline Residences',
-  tagline: 'Light-filled 2 BHK homes and a full-floor penthouse',
-  address: '24 Harbour View Road, Riverside District',
-  developer: 'Northlight Developers (demo)',
-  possession: 'December 2027',
-  status: 'Under construction · 68% complete',
-  approvals: 'RERA No. DEMO/2026/0001',
+  name: 'Saniket 3D Experience',
+  tagline: 'Illustrative tower showing how buyers can explore a Saniket project floor by floor',
+  address: 'Concept demo · Pune',
+  developer: 'Saniket Builders',
+  possession: 'Sample',
+  status: 'Concept demo · sample data',
+  approvals: 'Illustrative model with sample prices and availability',
   floors: FLOORS,
   amenities: [
-    'Rooftop infinity pool', 'Fitness centre', 'Residents lounge', 'Café & retail',
-    '24×7 security & CCTV', 'EV charging', '2 high-speed lifts', 'Power backup',
-    'Rainwater harvesting', 'Kids play area',
+    'Basketball Court', 'Swimming Pools', 'Jogging Track', 'Billiards Table', 'Tennis Court',
+    'Gymnasium', 'Open Space', 'Pets Park', '24/7 CCTV', 'Highspeed Elevators',
   ],
   specs: [
-    ['Structure', 'RCC frame, earthquake resistant (Zone III)'],
-    ['Living / Dining', 'Engineered oak flooring'],
-    ['Bedrooms', 'Walnut laminate flooring'],
-    ['Bathrooms', 'Italian marble, premium CP fittings'],
-    ['Kitchen', 'Quartz counter, modular cabinets'],
-    ['Windows', 'Double-glazed aluminium, full height'],
-    ['Ceiling height', '3.0 m clear'],
+    ['Flooring', 'Vitrified & ceramic tiles by Kajaria or equivalent'],
+    ['Elevator', 'Highspeed elevators by Schindler or equivalent'],
+    ['Electrical', 'Schneider switches, Havells wires or equivalent'],
+    ['Walls', 'External 6\" masonry, internal 4\" masonry'],
+    ['Painting', 'Textured / premium paint'],
+    ['Parking', 'Stack parking by Klaus or equivalent'],
+    ['Ceiling height', '3.0 m clear (model)'],
   ],
 };
 
 export const currency = (n) =>
-  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+  n >= 1e7 ? `₹${(n / 1e7).toFixed(2)} Cr` : `₹${(n / 1e5).toFixed(1)} L`;
 
 export const getFloor = (level) => FLOORS.find((f) => f.level === Number(level));
 export const getRooms = (floor) => LAYOUTS[floor.layout].rooms;

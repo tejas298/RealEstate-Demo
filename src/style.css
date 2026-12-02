@@ -1,70 +1,55 @@
 :root {
-  --bg: #f6f3ee;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-2: #f1ede6;
-  --ink: #1c2630;
-  --ink-2: #55606b;
-  --line: #e3ddd3;
-  --brand: #1f3a4d;
-  --accent: #e0a23a;
-  --accent-ink: #2a1d05;
-  --ok: #2f7d4f;
-  --ok-bg: #e3f2e8;
-  --warn: #9a6a12;
-  --warn-bg: #fbefd6;
-  --bad: #9b3b32;
-  --bad-bg: #f6e1de;
-  --radius: 12px;
-  --shadow: 0 6px 24px rgba(28, 38, 48, 0.12);
+  --surface-2: #eef3f8;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --line: #e2e8f0;
+  --grid-line: color-mix(in srgb, #0f172a, transparent 94%);
+  --brand: #0f172a;
+  --sky: #a9cbec;
+  --accent: #0284c7;
+  --accent-ink: #ffffff;
+  --ok: #15803d; --ok-bg: #dcfce7;
+  --warn: #a16207; --warn-bg: #fef3c7;
+  --bad: #b91c1c; --bad-bg: #fee2e2;
+  --radius: 16px;
+  --shadow: 0 4px 24px -2px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.35);
+  --glass: linear-gradient(135deg, rgba(248, 250, 252, 0.9), rgba(255, 255, 255, 0.8));
   --panel-w: 400px;
-  --top-h: 60px;
-  --font: Roboto, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  --font-cond: 'Roboto Condensed', Roboto, Arial Narrow, sans-serif;
-  --dark: #13232f;
-  --map-land: #efeadf; --map-water: #a9cfe0; --map-park: #cfe0bf; --map-road: #ffffff;
+  --top-h: 104px;
+  --font: Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-cond: Outfit, system-ui, sans-serif;
+  --dark: #0f172a;
   font-family: var(--font);
   color: var(--ink);
   background: var(--bg);
   color-scheme: light;
 }
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #12171c;
-    --surface: #1a2128;
-    --surface-2: #222b33;
-    --ink: #eef1f3;
-    --ink-2: #9aa6b1;
-    --line: #2c3640;
-    --brand: #a9c7dc;
-    --ok-bg: #1d3a29; --ok: #7fd3a0;
-    --warn-bg: #3d3018; --warn: #f1c66f;
-    --bad-bg: #42231f; --bad: #f0a39a;
-    --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-    --map-land: #1d262e; --map-water: #1e4256; --map-park: #24382a; --map-road: #34414c;
+    --bg: #0b1220; --surface: #111a2e; --surface-2: #16223a; --ink: #f8fafc; --ink-2: #a5b4c8; --line: #23324d;
+    --grid-line: color-mix(in srgb, #f8fafc, transparent 94%); --brand: #f8fafc; --accent: #38bdf8; --accent-ink: #0f172a;
+    --ok: #86efac; --ok-bg: #14321f; --warn: #fcd34d; --warn-bg: #3a2e0f; --bad: #fca5a5; --bad-bg: #3b1616;
+    --glass: linear-gradient(135deg, rgba(17, 26, 46, 0.92), rgba(22, 34, 58, 0.85)); --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-    --bg: #12171c;
-    --surface: #1a2128;
-    --surface-2: #222b33;
-    --ink: #eef1f3;
-    --ink-2: #9aa6b1;
-    --line: #2c3640;
-    --brand: #a9c7dc;
-    --ok-bg: #1d3a29; --ok: #7fd3a0;
-    --warn-bg: #3d3018; --warn: #f1c66f;
-    --bad-bg: #42231f; --bad: #f0a39a;
-    --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
-    --map-land: #1d262e; --map-water: #1e4256; --map-park: #24382a; --map-road: #34414c;
-    color-scheme: dark;
+  --bg: #0b1220; --surface: #111a2e; --surface-2: #16223a; --ink: #f8fafc; --ink-2: #a5b4c8; --line: #23324d;
+  --grid-line: color-mix(in srgb, #f8fafc, transparent 94%); --brand: #f8fafc; --accent: #38bdf8; --accent-ink: #0f172a;
+  --ok: #86efac; --ok-bg: #14321f; --warn: #fcd34d; --warn-bg: #3a2e0f; --bad: #fca5a5; --bad-bg: #3b1616;
+  --glass: linear-gradient(135deg, rgba(17, 26, 46, 0.92), rgba(22, 34, 58, 0.85)); --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 html { scroll-padding-top: var(--top-h); }
-body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); overflow-x: clip; }
+body { background-color: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); overflow-x: clip;
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 80px 80px; background-attachment: fixed; }
 body.is-explorer { overflow: hidden; height: 100vh; height: 100dvh; }
 img { max-width: 100%; display: block; }
 h1, h2, h3 { margin: 0; font-weight: 600; }
@@ -76,35 +61,7 @@ p { margin: 0; }
 .muted { color: var(--ink-2); }
 .small { font-size: 12px; line-height: 1.5; }
 
-/* ---------- Top bar ---------- */
-.topbar {
-  position: sticky; top: 0; z-index: 20;
-  height: var(--top-h);
-  display: flex; align-items: center; gap: 24px;
-  padding: 0 max(2.5vw, 16px);
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; white-space: nowrap; }
-.brand svg { width: 30px; height: 30px; flex: none; }
-.brand svg rect { fill: var(--brand); }
-.brand svg g rect { fill: var(--accent); }
-.brand__txt { display: flex; flex-direction: column; line-height: 1.1; }
-.brand__txt b { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-.brand__txt small { font-size: 12px; color: var(--ink-2); }
-.nav { flex: 1; display: flex; justify-content: center; gap: 2px; min-width: 0; }
-.nav a { padding: 8px 10px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
-.nav a:hover { color: var(--ink); background: var(--surface-2); }
-.nav a.is-active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
-.menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; position: relative; }
-.menu-btn span, .menu-btn span::before, .menu-btn span::after { position: absolute; left: 12px; right: 12px; height: 2px; background: var(--ink); content: ''; transition: transform .2s; }
-.menu-btn span { top: 21px; }
-.menu-btn span::before { left: 0; right: 0; top: -6px; }
-.menu-btn span::after { left: 0; right: 0; top: 6px; }
-.menu-open .menu-btn span { background: transparent; }
-.menu-open .menu-btn span::before { transform: translateY(6px) rotate(45deg); }
-.menu-open .menu-btn span::after { transform: translateY(-6px) rotate(-45deg); }
-
+/* ---------- Explorer sub bar ---------- */
 .subbar { height: 42px; display: flex; align-items: center; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .crumbs { flex: 1; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); min-width: 0; overflow: hidden; white-space: nowrap; }
 .crumbs a { text-decoration: none; }

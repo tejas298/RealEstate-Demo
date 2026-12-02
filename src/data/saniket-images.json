@@ -1,0 +1,390 @@
+{
+ "wyce-exclucity": {
+  "cover": "wyce-exclucity-wyceexclucitycover4.webp",
+  "interior": "wyce-exclucity-img1.webp",
+  "plans": [
+   {
+    "file": "wyce-exclucity-2bhk-flrpln.webp",
+    "alt": "2 BHK Floor Plan",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "wyce-exclucity-2bhk-flrplnrefuge.webp",
+    "alt": "2 BHK Refuge Floor Plan",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "wyce-exclucity-2bhk-flrplntype1.webp",
+    "alt": "2 BHK Floor Plan Type 1",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "wyce-exclucity-2bhk-flrplntype2.webp",
+    "alt": "2 BHK Floor Plan Type 2",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "wyce-exclucity-2bhk-flrplntype3.webp",
+    "alt": "2 BHK Floor Plan Type 3",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhk-flrpln2.webp",
+    "alt": "3 BHK Refuge Floor Plan",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhk-flrplntype1.webp",
+    "alt": "3 BHK Floor Plan Type 1",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhk-flrplntype2.webp",
+    "alt": "3 BHK Floor Plan Type 2",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhk-flrpntype3.webp",
+    "alt": "3 BHK Floor Plan Type 3",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-4bhk-flrplntype.webp",
+    "alt": "4 BHK Floor Plan",
+    "cat": "4 BHK"
+   },
+   {
+    "file": "wyce-exclucity-refuge-flrpln.webp",
+    "alt": "4 BHK Refuge Floor Plan",
+    "cat": "4 BHK"
+   },
+   {
+    "file": "wyce-exclucity-2bhktyepe1-view.webp",
+    "alt": "2 BHK View",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "wyce-exclucity-2-5bhk-view.webp",
+    "alt": "3 BHK View",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhktype1-view.webp",
+    "alt": "3 BHK View",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhktype2-view.webp",
+    "alt": "3 BHK View",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-3bhktype3-view.webp",
+    "alt": "3 BHK View",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "wyce-exclucity-4bhktype1-view.webp",
+    "alt": "4 BHK View",
+    "cat": "4 BHK"
+   },
+   {
+    "file": "wyce-exclucity-4bhktype2-view.webp",
+    "alt": "4 BHK View",
+    "cat": "4 BHK"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "wyce-exclucity-img1.webp",
+    "alt": "Interior"
+   },
+   {
+    "file": "wyce-exclucity-img2.webp",
+    "alt": "Wyce Exclucity view 1"
+   },
+   {
+    "file": "wyce-exclucity-img3.webp",
+    "alt": "Wyce Exclucity view 2"
+   },
+   {
+    "file": "wyce-exclucity-img4.webp",
+    "alt": "Wyce Exclucity view 3"
+   }
+  ]
+ },
+ "saniket-oasis": {
+  "cover": "saniket-oasis-cover.webp",
+  "interior": null,
+  "plans": [
+   {
+    "file": "saniket-oasis-floorplan1.webp",
+    "alt": "2 BHK Flat Type - 01",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "saniket-oasis-floorplan1view.webp",
+    "alt": "2 BHK Flat Type - 01 View",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "saniket-oasis-floorplan2.webp",
+    "alt": "2 BHK Flat Type - 02",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "saniket-oasis-floorplan2view.webp",
+    "alt": "2 BHK Flat Type - 02 View",
+    "cat": "2 BHK"
+   },
+   {
+    "file": "saniket-oasis-floorplan3.webp",
+    "alt": "3 BHK Flat Type - 01",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "saniket-oasis-floorplan3view.webp",
+    "alt": "3 BHK Flat Type - 01 View",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "saniket-oasis-floorplan.webp",
+    "alt": "Floor Plan",
+    "cat": "Master plan"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "saniket-oasis-open-air-fitness-yoga-zone.webp",
+    "alt": "Open-Air Fitness and Yoga Zone"
+   }
+  ]
+ },
+ "anand-dham": {
+  "cover": "anand-dham-img1.webp",
+  "interior": "anand-dham-img4.webp",
+  "plans": [
+   {
+    "file": "anand-dham-4bhkplan.webp",
+    "alt": "4 BHK",
+    "cat": "4 BHK"
+   },
+   {
+    "file": "anand-dham-floorpln3.webp",
+    "alt": "3 BHK",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "anand-dham-4bhkview.webp",
+    "alt": "4 BHK - View",
+    "cat": "4 BHK"
+   },
+   {
+    "file": "anand-dham-3bhkview.webp",
+    "alt": "3 BHK - View",
+    "cat": "3 BHK"
+   },
+   {
+    "file": "anand-dham-masterfloorplan.webp",
+    "alt": "Master Plan",
+    "cat": "Master plan"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "anand-dham-img4.webp",
+    "alt": "Interior"
+   },
+   {
+    "file": "anand-dham-img2.webp",
+    "alt": "Anand Dham view 1"
+   },
+   {
+    "file": "anand-dham-img3.webp",
+    "alt": "Anand Dham view 2"
+   },
+   {
+    "file": "anand-dham-img5.webp",
+    "alt": "Anand Dham view 3"
+   },
+   {
+    "file": "anand-dham-img6.webp",
+    "alt": "Anand Dham view 4"
+   }
+  ]
+ },
+ "saniket-rising": {
+  "cover": "saniket-rising-coverrising.webp",
+  "interior": "saniket-rising-balaji-art.webp",
+  "plans": [
+   {
+    "file": "saniket-rising-a1-01.webp",
+    "alt": "A1-01",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a1-02.webp",
+    "alt": "A1-02",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a1-03.webp",
+    "alt": "A1-03",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a2-01.webp",
+    "alt": "A2-01",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a2-02.webp",
+    "alt": "A2-02",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a2-03.webp",
+    "alt": "A2-03",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a3-04.webp",
+    "alt": "A3-04",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a3-05.webp",
+    "alt": "A3-05",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a3-06.webp",
+    "alt": "A3-06",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a4-07.webp",
+    "alt": "A4-07",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a4-08.webp",
+    "alt": "A4-08",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a4-09.webp",
+    "alt": "A4-09",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a5-10.webp",
+    "alt": "A5-10",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a5-11.webp",
+    "alt": "A5-11",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-a5-12.webp",
+    "alt": "A5-12",
+    "cat": "Unit plans"
+   },
+   {
+    "file": "saniket-rising-b1-refuse-floor-page-0001.webp",
+    "alt": "B1 Refuse Floor",
+    "cat": "Floor plates"
+   },
+   {
+    "file": "saniket-rising-b1-typical-floor-page-0001.webp",
+    "alt": "B1 Typical Floor",
+    "cat": "Floor plates"
+   },
+   {
+    "file": "saniket-rising-b2-refuse-floor-page-0001.webp",
+    "alt": "B2 Refuse Floor",
+    "cat": "Floor plates"
+   },
+   {
+    "file": "saniket-rising-b2-typical-floor-page-0001.webp",
+    "alt": "B2 Typical Floor",
+    "cat": "Floor plates"
+   },
+   {
+    "file": "saniket-rising-b3-refuse-floor-page-0001.webp",
+    "alt": "B3 Refuse Floor",
+    "cat": "Floor plates"
+   },
+   {
+    "file": "saniket-rising-b3-typical-floor-page-0001.webp",
+    "alt": "B3 Typical Floor",
+    "cat": "Floor plates"
+   },
+   {
+    "file": "saniket-rising-b4-refuse-floor-page-0001.webp",
+    "alt": "B4 Refuse Floor",
+    "cat": "Floor plates"
+   }
+  ],
+  "gallery": [
+   {
+    "file": "saniket-rising-balaji-art.webp",
+    "alt": "Interior"
+   },
+   {
+    "file": "saniket-rising-balaji-basket-ball-court-view-v02.webp",
+    "alt": "Basketball court"
+   },
+   {
+    "file": "saniket-rising-balaji-crech.webp",
+    "alt": "Cr\u00e8che"
+   },
+   {
+    "file": "saniket-rising-balaji-entrance-gate-view-v02.webp",
+    "alt": "Entrance gate"
+   },
+   {
+    "file": "saniket-rising-balaji-gate.webp",
+    "alt": "Main gate"
+   },
+   {
+    "file": "saniket-rising-balaji-gym-2.webp",
+    "alt": "Gymnasium"
+   },
+   {
+    "file": "saniket-rising-balaji-gym.webp",
+    "alt": "Fitness centre"
+   },
+   {
+    "file": "saniket-rising-balaji-indore-game.webp",
+    "alt": "Indoor games"
+   },
+   {
+    "file": "saniket-rising-balaji-music.webp",
+    "alt": "Music room"
+   },
+   {
+    "file": "saniket-rising-balaji-swimming-pool-day-view-v02.webp",
+    "alt": "Swimming pool (day)"
+   },
+   {
+    "file": "saniket-rising-balaji-top-swimming-pool-eve-view-v02.webp",
+    "alt": "Swimming pool (evening)"
+   },
+   {
+    "file": "saniket-rising-balaji-yoga.webp",
+    "alt": "Yoga deck"
+   },
+   {
+    "file": "saniket-rising-balaji-kiwale-multi-purpose-view-v01.webp",
+    "alt": "Multi-purpose hall"
+   },
+   {
+    "file": "saniket-rising-balaji-kiwale-shopping-mall-view-v01.webp",
+    "alt": "Shopping arcade"
+   }
+  ]
+ }
+}

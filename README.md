@@ -1,3 +1,17 @@
+# Saniket Builders: concept website with a 3D experience
+
+This is a pitch redesign of [saniket.com](https://saniket.com). It reuses Saniket's content, images, palette (navy `#0f172a`, sky `#a9cbec`, blue `#0284c7` on `#f8fafc` with the 80 px grid background), Outfit type, glass header and footer. It adds:
+
+- **3D Experience**: an interactive tower where you can click a floor, read its 2D plan and 3D cut-away, and walk into furnished rooms. It is an illustrative model with sample ₹ prices.
+- **Project pages**: a hero, "At a Glance" flip cards, amenities, filterable floor plans with a full-screen viewer, a gallery slider, a location map, and an EMI calculator in ₹.
+- **Home slider** of the projects, a **map of project locations**, a **redevelopment process** section, **team bios** in pop-ups, and **career openings** with filters.
+
+The bar at the top of every page says this is a concept and not the official website. Enquiry buttons link to Saniket's own portal (enquiry.saniket.in).
+
+Content: `src/data/saniket.js`, images: `public/saniket/` (resized from saniket.com).
+
+---
+
 # Skyline Residences: interactive 3D real-estate site
 
 A multi-page property website (Roboto type) with:

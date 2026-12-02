@@ -1,14 +1,10 @@
-import { $, toast } from './dom.js';
+import { ENQUIRY_URL } from '../data/saniket.js';
 
-// Front-end only: connect the submit handler to your CRM / email service.
-const dialog = $('#enquiry');
-export function openEnquiry(context) {
-  $('#enquiry-context').textContent = context ? `About: ${context}` : "Tell us when you'd like to visit.";
-  dialog.showModal();
+// Opens Saniket's own enquiry portal in a new tab.
+export function openEnquiry() {
+  const a = document.createElement('a');
+  a.href = ENQUIRY_URL;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.click();
 }
-dialog.addEventListener('close', () => {
-  if (dialog.returnValue === 'ok') {
-    toast("Request recorded. This demo doesn't send it anywhere yet.");
-    $('#enquiry-form').reset();
-  }
-});

@@ -1,33 +1,28 @@
 import './style.css';
 import './site.css';
-import { PAGES, builderMark } from './pages.js';
-import { BUILDER } from './data/site.js';
-import { BUILDING } from './data/building.js';
-import { openEnquiry } from './ui/enquiry.js';
+import { pageFor, icon } from './pages.js';
+import { COMPANY, ENQUIRY_URL, PHONE, PHONE_HREF, EMAIL, PROJECTS, asset } from './data/saniket.js';
 import { $, $$, esc } from './ui/dom.js';
 
 // ---------------------------------------------------------------------------
-// Site router
-//   #home #plans #amenities #gallery #location #projects #about #contact
-//   #explore                3D building
-//   #floor-3                floor plan / 3D floor
-//   #floor-3-room-A-bed2    3D room
+// Router
+//   #home #projects #project-<slug> #about #team #redevelopment #career #contact
+//   #explore / #floor-3 / #floor-3-room-A-bed2   3D experience
 // The 3D explorer is loaded on first use so the landing page opens fast.
 // ---------------------------------------------------------------------------
 const page = $('#page');
 const explorer = $('#explorer');
 const footer = $('#footer');
 let explorerModule = null;
-let lastPage = null;
-
-const TITLE = BUILDING.name;
+let lastKey = null;
 
 async function route() {
   const hash = location.hash || '#home';
   const key = hash.slice(1);
-  const isExplorer = key === 'explore' || key === 'building' || /^floor-\d+/.test(key);
+  const isExplorer = key === 'explore' || /^floor-\d+/.test(key);
   closeMenu();
-  $$('[data-nav]').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === (isExplorer ? 'explore' : key)));
+  const navKey = isExplorer ? 'explore' : key.startsWith('project-') ? 'projects' : key;
+  $$('[data-nav]').forEach((a) => a.classList.toggle('is-active', a.dataset.nav === navKey));
   document.body.classList.toggle('is-explorer', isExplorer);
 
   if (isExplorer) {
@@ -36,42 +31,44 @@ async function route() {
     explorer.hidden = false;
     explorerModule ||= await import('./explore.js');
     explorerModule.showExplorer(hash);
-    document.title = `Explore in 3D · ${TITLE}`;
-    lastPage = null;
+    document.title = `3D Experience · ${COMPANY.name}`;
+    lastKey = null;
     return;
   }
 
   explorer.hidden = true;
   page.hidden = false;
   footer.hidden = false;
-  const make = PAGES[key] || PAGES.home;
-  if (lastPage === make) return;
-  lastPage = make;
+  const make = pageFor(key) || pageFor('home');
+  if (lastKey === key) return;
+  lastKey = key;
   const p = make();
   page.innerHTML = p.html;
   p.mount?.(page);
-  document.title = p.title === 'Home' ? TITLE : `${p.title} · ${TITLE}`;
+  document.title = p.title === 'Home' ? `${COMPANY.name} | Constructing Happiness` : `${p.title} | ${COMPANY.name}`;
   window.scrollTo(0, 0);
 }
 
-// ----- Footer -----------------------------------------------------------------
+// ----- Footer (as on saniket.com, plus project links) -------------------------
 footer.innerHTML = `
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <div class="builder-id builder-id--static">${builderMark('mark--lg')}<span><strong>${esc(BUILDER.name)}</strong><small>Building since ${BUILDER.founded}</small></span></div>
-      <p>${esc(BUILDER.tagline)}</p>
+      <img src="${asset('site-logosvg.svg')}" alt="Saniket" class="footer__logo" width="140" height="96">
+      <p>${esc(COMPANY.footerLine)}</p>
     </div>
-    <div><h3>Skyline Residences</h3><ul>
-      <li><a href="#explore">Explore in 3D</a></li><li><a href="#plans">Floor plans &amp; prices</a></li>
-      <li><a href="#amenities">Amenities</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#location">Location</a></li></ul></div>
-    <div><h3>Company</h3><ul>
-      <li><a href="#about">About us</a></li><li><a href="#projects">Projects</a></li><li><a href="#contact">Contact &amp; FAQ</a></li></ul></div>
-    <div><h3>Sales office</h3><ul class="footer__contact">
-      <li>${esc(BUILDER.office.address)}</li><li>${esc(BUILDER.office.phone)}</li><li>${esc(BUILDER.office.email)}</li><li>${esc(BUILDER.office.hours)}</li></ul></div>
+    <div><h3>Quick Links</h3><ul>
+      <li><a href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#team">Team</a></li>
+      <li><a href="#redevelopment">Redevelopment</a></li><li><a href="#career">Career</a></li><li><a href="#explore">3D Experience</a></li></ul></div>
+    <div><h3>Projects</h3><ul>${PROJECTS.map((p) => `<li><a href="#project-${p.slug}">${esc(p.name)}</a></li>`).join('')}</ul></div>
+    <div><h3>Contact Information</h3><ul class="footer__contact">
+      <li>${icon('pin')}${esc(COMPANY.address)}</li>
+      <li>${icon('phone')}<a href="${PHONE_HREF}">${esc(PHONE)}</a></li>
+      <li>${icon('mail')}<a href="mailto:${EMAIL}">${esc(EMAIL)}</a></li></ul></div>
+    <div><h3>Enquiry</h3><a class="btn btn--accent" href="${ENQUIRY_URL}" target="_blank" rel="noopener">Enquire Now</a></div>
   </div>
   <div class="wrap footer__legal">
-    <span>${esc(BUILDING.approvals)}</span>
-    <span>Demo site: the builder, project, prices and contact details are samples. Images are renders of the 3D model.</span>
+    <span>© ${new Date().getFullYear()} ${esc(COMPANY.name)}. All rights reserved.</span>
+    <span class="iso">${esc(COMPANY.certification)} · Engineering Precision</span>
   </div>`;
 
 // ----- Mobile menu ------------------------------------------------------------
@@ -85,7 +82,5 @@ menuBtn.addEventListener('click', () => {
   menuBtn.setAttribute('aria-expanded', String(open));
 });
 
-$('#enquire-btn').addEventListener('click', () =>
-  openEnquiry(explorerModule && !explorer.hidden ? explorerModule.explorerContext() : ''));
 window.addEventListener('hashchange', route);
 route();
