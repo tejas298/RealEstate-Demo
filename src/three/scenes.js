@@ -181,8 +181,9 @@ function roof(scene) {
 }
 
 /** Exterior view of the whole tower. Each floor is pickable. */
-export function createBuildingStage() {
-  const scene = makeScene({ sunSize: 45 });
+export function createBuildingStage({ mood = 'day' } = {}) {
+  const scene = makeScene({ sunSize: 45, mood });
+  const dusk = mood === 'dusk';
   site(scene);
   const floors = [];
   for (const f of FLOORS) {
@@ -191,6 +192,18 @@ export function createBuildingStage() {
     scene.add(g);
   }
   roof(scene);
+  if (dusk) {
+    // street lamps along the plaza
+    for (const x of [-16, -6, 6, 16]) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 4), M.metal(0x333333));
+      pole.position.set(x, 2, -D / 2 - 7);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22), new THREE.MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffc070, emissiveIntensity: 2 }));
+      bulb.position.set(x, 4.1, -D / 2 - 7);
+      const l = new THREE.PointLight(0xffc070, 8, 12, 1.5);
+      l.position.set(x, 3.8, -D / 2 - 7);
+      scene.add(pole, bulb, l);
+    }
+  }
 
   const highlightColor = new THREE.Color(0xf2b544);
   let selected = null;
@@ -203,6 +216,11 @@ export function createBuildingStage() {
         glass.emissive.copy(highlightColor);
         glass.emissiveIntensity = lv === hovered ? 0.55 : 0.35;
         glass.opacity = 0.9;
+      } else if (dusk && (lv * 7) % 5 !== 1) {
+        // warm lit windows at dusk (a few floors left dark for realism)
+        glass.emissive.setHex(0xffb35c);
+        glass.emissiveIntensity = 0.28 + ((lv * 3) % 4) * 0.06;
+        glass.opacity = 0.85;
       } else {
         glass.emissive.setHex(0x000000);
         glass.opacity = 0.72;
@@ -217,6 +235,7 @@ export function createBuildingStage() {
     controls: { minDistance: 20, maxDistance: 140, maxPolarAngle: Math.PI / 2 - 0.05 },
     setHover(level) { hovered = level; paint(); },
     setSelected(level) { selected = level; paint(); },
+    paint,
     floorAnchor(level) {
       const f = FLOORS[level];
       return new THREE.Vector3(0, floorElevation(level) + f.height / 2, 0);
@@ -266,12 +285,12 @@ export function createFloorStage(floor) {
 }
 
 // ----- Single room -------------------------------------------------------------
-export function createRoomStage(floor, room) {
+export function createRoomStage(floor, room, { ceiling = false } = {}) {
   const scene = makeScene({ sunSize: 14 });
   const rooms = getRooms(floor);
   const openings = computeOpenings(rooms);
 
-  const g = buildRoom(room, openings.get(room.id));
+  const g = buildRoom(room, openings.get(room.id), { ceiling });
   scene.add(g);
 
   // Neighbouring rooms as low "ghost" context so doorways lead somewhere.

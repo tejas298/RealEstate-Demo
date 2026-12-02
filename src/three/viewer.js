@@ -145,24 +145,27 @@ export class Viewer {
 }
 
 /** Shared lighting rig + sky for every scene. */
-export function makeScene({ sky = true, sunSize = 40 } = {}) {
+export function makeScene({ sky = true, sunSize = 40, mood = 'day' } = {}) {
+  const dusk = mood === 'dusk';
   const scene = new THREE.Scene();
   if (sky) {
     const c = document.createElement('canvas');
     c.width = 2; c.height = 256;
     const g = c.getContext('2d');
     const grd = g.createLinearGradient(0, 0, 0, 256);
-    grd.addColorStop(0, '#7fb0dc');
-    grd.addColorStop(0.55, '#cfe3f1');
-    grd.addColorStop(1, '#f3efe6');
+    const stops = dusk ? ['#22305c', '#d9826a', '#f6c28e'] : ['#7fb0dc', '#cfe3f1', '#f3efe6'];
+    grd.addColorStop(0, stops[0]);
+    grd.addColorStop(0.55, stops[1]);
+    grd.addColorStop(1, stops[2]);
     g.fillStyle = grd; g.fillRect(0, 0, 2, 256);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     scene.background = t;
   }
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a88f, 0.9));
-  const sun = new THREE.DirectionalLight(0xfff3df, 2.2);
-  sun.position.set(-30, 50, -25);
+  scene.add(dusk ? new THREE.HemisphereLight(0x8a93c9, 0x5a4636, 0.7) : new THREE.HemisphereLight(0xffffff, 0xb9a88f, 0.9));
+  const sun = new THREE.DirectionalLight(dusk ? 0xffa060 : 0xfff3df, dusk ? 1.6 : 2.2);
+  if (dusk) sun.position.set(-60, 14, -30);
+  else sun.position.set(-30, 50, -25);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   const s = sunSize;
@@ -171,5 +174,6 @@ export function makeScene({ sky = true, sunSize = 40 } = {}) {
   sun.shadow.normalBias = 0.03;
   scene.add(sun);
   scene.userData.sun = sun;
+  scene.userData.mood = mood;
   return scene;
 }

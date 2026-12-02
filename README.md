@@ -1,5 +1,14 @@
 # Skyline Residences: interactive 3D real-estate site
 
+A multi-page property website (Roboto type) with:
+
+- **Home**: full-width image slider, builder profile strip, project highlights, interior photos, amenities, location and other projects
+- **Explore 3D**: the interactive building → floor → room explorer described below
+- **Plans & Prices**: unit types with plans, a filterable price list and an EMI calculator
+- **Amenities**, **Gallery** (filters and a full-screen slider), **Location** (map and distances), **Projects** (builder portfolio), **About** (builder story, stats, milestones) and **Contact** (enquiry form and FAQ)
+
+Site content (builder, projects, amenities, FAQs) lives in `src/data/site.js`. The photos in `public/images/` are rendered from the 3D model. To render them again after changing the building, run `npx vite` and then `node tools/render-images.cjs 5173`. You can also replace them with real photos that use the same file names.
+
 A property website where buyers can:
 
 1. **Explore the building in 3D.** Orbit the tower, hover a floor to see how many units are free, and click it to open that floor.
@@ -47,7 +56,12 @@ If you have real CAD/BIM exports, convert them to **glTF/GLB** (Blender, SketchU
 
 ```
 index.html              page shell
-src/main.js             UI, routing (#floor-3-room-A-living), side panel
+src/main.js             site shell & router (#home, #plans, … #floor-3-room-A-living)
+src/pages.js            marketing pages
+src/explore.js          3D explorer UI and side panel
+src/data/site.js        builder, projects, amenities, location, FAQ
+src/site.css            marketing page styles
+tools/                  renders public/images from the 3D model
 src/style.css           styles (responsive, light/dark)
 src/data/building.js    all property data
 src/ui/plan2d.js        SVG floor-plan renderer
