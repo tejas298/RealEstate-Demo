@@ -41,7 +41,7 @@ lift.append(h(`<span class="lift__title">Floors</span>`));
   const b = h(`<button type="button" class="lift__btn" data-level="${f.level}" title="${esc(f.name)}${f.units.length ? ` · ${avail} of ${f.units.length} available` : ''}">
       ${esc(f.short)}${avail ? '<i class="dot" aria-hidden="true"></i>' : ''}
     </button>`);
-  b.addEventListener('click', () => go(`#/floor/${f.level}`));
+  b.addEventListener('click', () => go(`#floor-${f.level}`));
   b.addEventListener('pointerenter', () => state.route?.name === 'building' && getBuildingStage().setHover(f.level));
   b.addEventListener('pointerleave', () => state.route?.name === 'building' && getBuildingStage().setHover(null));
   lift.append(b);
@@ -76,7 +76,7 @@ function unitCard(floor, u) {
 }
 
 function roomRow(floor, r) {
-  return `<li><a href="#/floor/${floor.level}/room/${r.id}" data-room="${r.id}">
+  return `<li><a href="#floor-${floor.level}-room-${r.id}" data-room="${r.id}">
       <i class="swatch" style="background:${ROOM_TYPES[r.type].color}"></i>
       <span>${esc(r.name)}</span>
       <span class="muted">${r.w.toFixed(1)} × ${r.d.toFixed(1)} m</span>
@@ -140,7 +140,7 @@ function viewBuilding() {
     const avail = f.units.filter((u) => u.status === 'available').length;
     showTooltip(`<strong>${esc(f.name)}</strong><br>${f.units.length ? `${avail} of ${f.units.length} units available` : LAYOUTS[f.layout].label}<br><span class="muted">Click to view plan</span>`, e);
   };
-  viewer.onPick = (t) => go(`#/floor/${t.userData.pick.level}`);
+  viewer.onPick = (t) => go(`#floor-${t.userData.pick.level}`);
 
   const units = FLOORS.flatMap((f) => f.units);
   const avail = units.filter((u) => u.status === 'available');
@@ -164,7 +164,7 @@ function viewBuilding() {
       <ul class="floorlist">
         ${[...FLOORS].reverse().map((f) => {
           const a = f.units.filter((u) => u.status === 'available').length;
-          return `<li><a href="#/floor/${f.level}" data-level="${f.level}">
+          return `<li><a href="#floor-${f.level}" data-level="${f.level}">
             <span class="floorlist__lv">${esc(f.short)}</span>
             <span class="floorlist__name">${esc(f.name)}<small>${esc(f.units.length ? f.units.map((u) => u.type).join(' + ') : LAYOUTS[f.layout].label)}</small></span>
             <span class="floorlist__avail ${a ? '' : 'is-none'}">${f.units.length ? `${a}/${f.units.length} free` : 'Amenities'}</span>
@@ -192,9 +192,9 @@ function viewBuilding() {
 
 function viewFloor(level) {
   const floor = getFloor(level);
-  if (!floor) return go('#/');
+  if (!floor) return go('#building');
   markLift(floor.level);
-  setCrumbs([{ label: 'Building', href: '#/' }, { label: floor.name }]);
+  setCrumbs([{ label: 'Building', href: '#building' }, { label: floor.name }]);
   showTooltip(null);
 
   const rooms = getRooms(floor);
@@ -209,7 +209,7 @@ function viewFloor(level) {
     if (state.floorMode === '2d') {
       show3D(false);
       plan = renderPlan(floor, {
-        onSelect: (r) => go(`#/floor/${floor.level}/room/${r.id}`),
+        onSelect: (r) => go(`#floor-${floor.level}-room-${r.id}`),
         onHover: (r) => highlightRow(r?.id),
       });
       planBox.replaceChildren(plan);
@@ -226,7 +226,7 @@ function viewFloor(level) {
         const r = id && rooms.find((x) => x.id === id);
         showTooltip(r ? `<strong>${esc(r.name)}</strong><br>${r.w.toFixed(1)} × ${r.d.toFixed(1)} m · ${roomArea(r)} m²` : null, e);
       };
-      viewer.onPick = (t) => go(`#/floor/${floor.level}/room/${t.userData.pick.id}`);
+      viewer.onPick = (t) => go(`#floor-${floor.level}-room-${t.userData.pick.id}`);
       hint.textContent = 'Drag to rotate · click a room to step inside';
     }
   };
@@ -242,12 +242,12 @@ function viewFloor(level) {
   panel.innerHTML = `
     <section class="hero hero--floor">
       <div class="pager">
-        <a class="btn btn--ghost ${prev ? '' : 'is-disabled'}" href="${prev ? `#/floor/${prev.level}` : '#'}" aria-label="Floor below">↓</a>
+        <a class="btn btn--ghost ${prev ? '' : 'is-disabled'}" href="${prev ? `#floor-${prev.level}` : '#'}" aria-label="Floor below">↓</a>
         <div>
           <p class="eyebrow">${esc(LAYOUTS[floor.layout].label)}</p>
           <h1>${esc(floor.name)}</h1>
         </div>
-        <a class="btn btn--ghost ${next ? '' : 'is-disabled'}" href="${next ? `#/floor/${next.level}` : '#'}" aria-label="Floor above">↑</a>
+        <a class="btn btn--ghost ${next ? '' : 'is-disabled'}" href="${next ? `#floor-${next.level}` : '#'}" aria-label="Floor above">↑</a>
       </div>
       <p class="muted">Floor-to-floor height ${floor.height.toFixed(1)} m · ${rooms.length} spaces</p>
     </section>
@@ -290,10 +290,10 @@ const ROOM_NOTES = {
 function viewRoom(level, id) {
   const floor = getFloor(level);
   const room = floor && getRoom(floor, id);
-  if (!room) return go(floor ? `#/floor/${level}` : '#/');
+  if (!room) return go(floor ? `#floor-${level}` : '#building');
   markLift(floor.level);
   showTooltip(null);
-  setCrumbs([{ label: 'Building', href: '#/' }, { label: floor.name, href: `#/floor/${floor.level}` }, { label: room.name }]);
+  setCrumbs([{ label: 'Building', href: '#building' }, { label: floor.name, href: `#floor-${floor.level}` }, { label: room.name }]);
 
   show3D(true);
   const stage = createRoomStage(floor, room);
@@ -336,12 +336,12 @@ function viewRoom(level, id) {
   panel.innerHTML = `
     <section class="hero hero--floor">
       <div class="pager">
-        <a class="btn btn--ghost" href="#/floor/${floor.level}/room/${prev.id}" aria-label="Previous room">←</a>
+        <a class="btn btn--ghost" href="#floor-${floor.level}-room-${prev.id}" aria-label="Previous room">←</a>
         <div>
           <p class="eyebrow">${esc(floor.name)}${unit ? ` · Unit ${esc(unit.id)}` : ''}</p>
           <h1>${esc(room.name)}</h1>
         </div>
-        <a class="btn btn--ghost" href="#/floor/${floor.level}/room/${next.id}" aria-label="Next room">→</a>
+        <a class="btn btn--ghost" href="#floor-${floor.level}-room-${next.id}" aria-label="Next room">→</a>
       </div>
     </section>
     <dl class="facts facts--3">
@@ -364,9 +364,9 @@ function viewRoom(level, id) {
       <div><p class="muted">Unit ${esc(unit.id)} · ${esc(unit.type)}</p><strong>${currency(unit.price)}</strong> ${statusBadge(unit.status)}</div>
       <button class="btn btn--accent" type="button" data-enquire>Enquire</button>
     </section>` : ''}
-    <a class="btn btn--ghost btn--block" href="#/floor/${floor.level}">← Back to ${esc(floor.name)} plan</a>`;
+    <a class="btn btn--ghost btn--block" href="#floor-${floor.level}">← Back to ${esc(floor.name)} plan</a>`;
 
-  const mini = renderPlan(floor, { compact: true, selected: room.id, onSelect: (r) => go(`#/floor/${floor.level}/room/${r.id}`) });
+  const mini = renderPlan(floor, { compact: true, selected: room.id, onSelect: (r) => go(`#floor-${floor.level}-room-${r.id}`) });
   $('#minimap').append(mini);
   panel.querySelector('[data-enquire]')?.addEventListener('click', () => openEnquiry(`Unit ${unit.id} · ${floor.name}`));
 }
@@ -375,7 +375,7 @@ function viewRoom(level, id) {
 // Router
 // ---------------------------------------------------------------------------
 function route() {
-  const m = location.hash.match(/^#\/floor\/(\d+)(?:\/room\/([\w-]+))?/);
+  const m = location.hash.match(/^#floor-(\d+)(?:-room-([\w-]+))?$/);
   const prevFloor = state.route?.level;
   if (!m) state.route = { name: 'building' };
   else if (m[2]) state.route = { name: 'room', level: Number(m[1]), id: m[2] };
@@ -406,7 +406,7 @@ $('#enquire-btn').addEventListener('click', () => {
 });
 dialog.addEventListener('close', () => {
   if (dialog.returnValue === 'ok') {
-    const toast = h(`<div class="toast" role="status">Thanks! Our team will call you to confirm your visit.</div>`);
+    const toast = h(`<div class="toast" role="status">Request recorded. This demo doesn't send it anywhere yet.</div>`);
     document.body.append(toast);
     setTimeout(() => toast.remove(), 3500);
     $('#enquiry-form').reset();

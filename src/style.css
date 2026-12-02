@@ -40,6 +40,20 @@
     color-scheme: dark;
   }
 }
+:root[data-theme='dark'] {
+    --bg: #12171c;
+    --surface: #1a2128;
+    --surface-2: #222b33;
+    --ink: #eef1f3;
+    --ink-2: #9aa6b1;
+    --line: #2c3640;
+    --brand: #a9c7dc;
+    --ok-bg: #1d3a29; --ok: #7fd3a0;
+    --warn-bg: #3d3018; --warn: #f1c66f;
+    --bad-bg: #42231f; --bad: #f0a39a;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+}
 
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }

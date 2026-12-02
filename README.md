@@ -47,7 +47,7 @@ If you have real CAD/BIM exports, convert them to **glTF/GLB** (Blender, SketchU
 
 ```
 index.html              page shell
-src/main.js             UI, routing (#/floor/3/room/A-living), side panel
+src/main.js             UI, routing (#floor-3-room-A-living), side panel
 src/style.css           styles (responsive, light/dark)
 src/data/building.js    all property data
 src/ui/plan2d.js        SVG floor-plan renderer
