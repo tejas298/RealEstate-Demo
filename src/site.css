@@ -1,5 +1,5 @@
-/* ===================== Saniket concept site ===================== */
-/* Palette, grid background, glass panels and Outfit type follow saniket.com */
+/* ===================== Tejas Builders site ===================== */
+/* Navy, sky and blue palette on a light grid background, glass panels, Outfit type */
 :root { --bar-h: 28px; --top-h: 96px; }
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
 .section { padding-block: clamp(48px, 7vw, 96px); }
@@ -29,9 +29,8 @@
 .topbar { position: sticky; top: 0; z-index: 30; padding: 12px max(16px, 2vw) 12px; height: var(--top-h); }
 .topbar__in { height: 72px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 24px; }
 .brand { display: flex; align-items: center; }
-.brand__logo { width: clamp(96px, 9vw, 140px); height: auto; filter: brightness(0) contrast(2); }
-:root[data-theme='dark'] .brand__logo { filter: brightness(0) invert(1); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .brand__logo { filter: brightness(0) invert(1); } }
+.brand { color: var(--ink); text-decoration: none; }
+.brand__logo { width: clamp(130px, 11vw, 160px); height: auto; display: block; }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav a { padding: 8px 12px; border-radius: 10px; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink-2); white-space: nowrap; transition: background .2s, color .2s; }
 .nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--accent), transparent 90%); }
@@ -245,6 +244,19 @@
 .people--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .people--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .person { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-decoration: none; }
+.avatar { width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; margin-bottom: 12px; display: grid; place-items: center; font-size: clamp(36px, 5vw, 56px); font-weight: 700; letter-spacing: -0.02em; color: #0f172a; background: linear-gradient(135deg, var(--sky), color-mix(in srgb, var(--sky) 40%, #fff)); transition: transform .3s; }
+.person .avatar { font-size: clamp(36px, 5vw, 56px); color: #0f172a; margin-bottom: 12px; }
+.person--sm .avatar { font-size: 32px; }
+.person:hover .avatar { transform: translateY(-3px); }
+.person--sm .avatar { aspect-ratio: 1; font-size: 32px; }
+.bio__in .avatar { max-width: 220px; }
+.qform { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+.qform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.qform label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+.qform input, .qform select, .qform textarea { font: 16px var(--font); padding: 10px 12px; min-height: 46px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.qform__err { color: var(--bad); font-size: 14px; }
+.qform__ok { color: var(--ok); font-weight: 600; }
+@media (max-width: 600px) { .qform__row { grid-template-columns: 1fr; } }
 .person img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; margin-bottom: 12px; background: var(--surface-2); filter: grayscale(0.2); transition: filter .3s, transform .3s; }
 .person:hover img { filter: none; transform: translateY(-3px); }
 .person strong { font-size: 18px; font-weight: 700; }
@@ -283,7 +295,7 @@
 
 /* ----- Contact ----- */
 .contact-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.topics { list-style: none; padding: 0; margin: 20px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+.topics { list-style: none; padding: 0; margin: 20px 0 8px; display: flex; flex-direction: column; gap: 10px; }
 .topics li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); }
 .topics .ico { color: var(--accent); }
 .topics span { display: flex; flex-direction: column; }
@@ -325,10 +337,10 @@
 .lightbox__slide figcaption { color: #e2e8f0; }
 .lightbox__close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, 0.92); color: #0f172a; font-size: 26px; cursor: pointer; z-index: 3; }
 
-/* ----- Footer (as saniket.com) ----- */
+/* ----- Footer ----- */
 .footer { background: #0f172a; color: #94a3b8; padding-block: 72px 32px; font-size: 15px; }
 .footer__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)) auto; gap: 40px; }
-.footer__logo { width: 140px; height: auto; filter: brightness(0) invert(1); }
+.footer__logo { width: 170px; height: auto; color: #f8fafc; display: block; }
 .footer__brand p { margin-top: 20px; max-width: 34ch; line-height: 1.6; }
 .footer h3 { color: var(--accent); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; margin: 0 0 18px; }
 .footer ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }

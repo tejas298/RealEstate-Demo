@@ -1,10 +1,6 @@
-import { ENQUIRY_URL } from '../data/saniket.js';
+import { ENQUIRY_URL } from '../data/company.js';
 
-// Opens Saniket's own enquiry portal in a new tab.
+// Enquiries go to the Contact page form.
 export function openEnquiry() {
-  const a = document.createElement('a');
-  a.href = ENQUIRY_URL;
-  a.target = '_blank';
-  a.rel = 'noopener';
-  a.click();
+  location.hash = ENQUIRY_URL;
 }

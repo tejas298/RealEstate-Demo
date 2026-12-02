@@ -1,9 +1,9 @@
 // Site pages. Each page returns { html, title, mount(root) }.
-// Content comes from src/data/saniket.js (taken from saniket.com).
+// Content comes from src/data/company.js (fictional sample developer).
 import {
   COMPANY, HOME, ABOUT, TEAM, REDEVELOPMENT, CAREER, CONTACT, PROJECTS, getProject, asset,
   ENQUIRY_URL, PHONE, PHONE_HREF, EMAIL,
-} from './data/saniket.js';
+} from './data/company.js';
 import { $, $$, esc, img } from './ui/dom.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -36,7 +36,9 @@ export const icon = (k, cls = 'ico') => `<svg class="${cls}" viewBox="0 0 24 24"
 
 // ----- Shared fragments -------------------------------------------------------------
 const enquire = (label = 'Enquire Now', cls = 'btn btn--accent') =>
-  `<a class="${cls}" href="${ENQUIRY_URL}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  `<a class="${cls}" href="${ENQUIRY_URL}">${esc(label)}</a>`;
+const initials = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const avatar = (n) => `<span class="avatar" aria-hidden="true">${esc(initials(n))}</span>`;
 
 const statsStrip = () => `
   <dl class="stats glass">
@@ -51,7 +53,7 @@ const pageHead = (kicker, lines, text, extra = '') => `
     ${extra}
   </header>`;
 
-const ctaBand = (title = 'Ready to Find Your Dream Home?', text = "Explore our current projects and upcoming developments. Let's build your future together.") => `
+const ctaBand = (title = 'Ready to find your home?', text = 'Browse our projects, walk through one in 3D, or talk to our team.') => `
   <section class="wrap section">
     <div class="cta glass">
       <div><h2 class="h2">${esc(title)}</h2><p class="muted">${esc(text)}</p></div>
@@ -88,14 +90,14 @@ function projectMap(projects = PROJECTS, highlight) {
   for (let gx = 0; gx <= W; gx += 60) grid += `<line x1="${gx}" y1="0" x2="${gx}" y2="${H}"/>`;
   for (let gy = 0; gy <= H; gy += 60) grid += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}"/>`;
   const cx = x(73.8567), cy = y(18.5204);
-  return `<svg class="pmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of Saniket project locations in Pune">
+  return `<svg class="pmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of Tejas project locations in Pune">
     <rect width="${W}" height="${H}" class="pmap__bg"/>
     <g class="pmap__grid">${grid}</g>
     <circle cx="${cx}" cy="${cy}" r="120" class="pmap__city"/>
     <text x="${cx}" y="${cy + 6}" text-anchor="middle" class="pmap__cityname">PUNE</text>
     ${projects.map((p) => {
       const px = x(p.lng), py = y(p.lat), on = !highlight || highlight === p.slug;
-      const left = px > W - 220;
+      const left = p.labelLeft ?? px > W - 220;
       return `<a href="${highlight ? p.maps : `#project-${p.slug}`}" ${highlight ? 'target="_blank" rel="noopener"' : ''} class="pmap__pin ${on ? 'is-on' : ''}">
         <circle cx="${px}" cy="${py}" r="${on ? 26 : 16}" class="pmap__halo" style="fill:${p.colors[1] === '#050505' ? p.colors[0] : p.colors[1]}"/>
         <circle cx="${px}" cy="${py}" r="8" class="pmap__dot"/>
@@ -170,7 +172,7 @@ function emiBlock() {
       <div>
         <p class="kicker">Home loan assistance</p>
         <h2 class="h2">EMI calculator</h2>
-        <p class="muted">We work with leading financial institutions to help you secure home loans with competitive interest rates. Estimate your monthly instalment below.</p>
+        <p class="muted">Our team can connect you with home-loan partners. Estimate your monthly instalment below.</p>
         <form class="emi__form" id="emi-form">
           <label for="emi-price">Property value <output id="o-price"></output></label>
           <input id="emi-price" type="range" min="3000000" max="50000000" step="100000" value="12500000">
@@ -238,12 +240,12 @@ function home() {
       </div>
       <ul class="pillars">${HOME.pillars.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join('')}</ul>
     </div>
-    <div class="hero__slider slider" aria-roledescription="carousel" aria-label="Saniket projects">
+    <div class="hero__slider slider" aria-roledescription="carousel" aria-label="Tejas projects">
       <div class="slider__track" tabindex="0">
         ${featured.map((p, i) => `
           <a class="slider__slide" href="#project-${p.slug}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${featured.length}">
             <img src="${asset(p.images.cover)}" alt="${esc(p.name)}" ${i ? 'loading="lazy"' : ''} style="object-position:${p.imagePosition || 'center'}">
-            <span class="slide__cap"><small>${i === 0 ? 'Signature Benchmark' : esc(p.status + ' project')}</small><strong>${esc(p.name)}</strong><em>${esc(p.location)}</em></span>
+            <span class="slide__cap"><small>${esc(p.status + ' project')}</small><strong>${esc(p.name)}</strong><em>${esc(p.location)}</em></span>
           </a>`).join('')}
       </div>
       <button class="snav snav--prev" type="button" aria-label="Previous project">‹</button>
@@ -255,7 +257,7 @@ function home() {
   <section class="wrap">${statsStrip()}</section>
 
   <section class="wrap section split">
-    <div class="split__img tilt"><img src="${asset('site-road.webp')}" alt="Saniket project approach road" loading="lazy"></div>
+    <div class="split__img tilt"><img src="${asset('riverside-cover.jpg')}" alt="Tejas Riverside" loading="lazy"></div>
     <div>
       <p class="kicker">${esc(HOME.tech.kicker)}</p>
       <h2 class="display display--md">${esc(HOME.tech.title[0])}<br><span class="grad">${esc(HOME.tech.title[1])}</span></h2>
@@ -278,20 +280,20 @@ function home() {
         </ul>
         <a class="btn btn--accent" href="#explore">${icon('cube')} Launch 3D Experience</a>
       </div>
-      <a class="feature3d__img" href="#explore"><img src="${import.meta.env.BASE_URL}images/floor-typical.jpg" alt="Cut-away 3D view of a typical floor" loading="lazy"><span>${icon('cube')} Open 3D</span></a>
+      <a class="feature3d__img" href="#explore"><img src="${asset('floor-typical.jpg')}" alt="Cut-away 3D view of a typical floor" loading="lazy"><span>${icon('cube')} Open 3D</span></a>
     </div>
   </section>
 
   <section class="wrap section">
-    <div class="section-head"><div><p class="kicker">Our Signature Work</p><h2 class="h2">Ongoing projects</h2></div><a class="link" href="#projects">All projects ${icon('right')}</a></div>
+    <div class="section-head"><div><p class="kicker">Our Work</p><h2 class="h2">Our projects</h2></div><a class="link" href="#projects">All projects ${icon('right')}</a></div>
     <div class="bento">
       ${PROJECTS.map((p) => projectCard(p, { big: p.feature })).join('')}
-      <div class="bento__info"><p><b>15+</b><span>Completed</span></p><p>Delivering excellence across residential and commercial sectors since 2005.</p></div>
+      <div class="bento__info"><p><b>${esc(COMPANY.stats[3][0])}</b><span>${esc(COMPANY.stats[3][1])}</span></p><p>Building homes across Pune since ${COMPANY.established}.</p></div>
     </div>
   </section>
 
   <section class="wrap section split split--rev">
-    <div class="split__img tilt tilt--left"><img src="${asset('site-cover.webp')}" alt="Saniket Oasis" loading="lazy"></div>
+    <div class="split__img tilt tilt--left"><img src="${asset('greens-cover.jpg')}" alt="Tejas Greens" loading="lazy"></div>
     <div>
       <p class="kicker">${esc(HOME.legacy.kicker)}</p>
       <h2 class="display display--md">${esc(HOME.legacy.title[0])}<br>${esc(HOME.legacy.title[1])}<br><span class="grad">${esc(HOME.legacy.title[2])}</span></h2>
@@ -314,7 +316,7 @@ function projects() {
   <section class="wrap section">
     <div class="bento">
       ${PROJECTS.map((p) => projectCard(p, { big: p.feature })).join('')}
-      <div class="bento__info"><p><b>15+</b><span>Completed</span></p><p>Delivering excellence across residential and commercial sectors since 2005.</p></div>
+      <div class="bento__info"><p><b>${esc(COMPANY.stats[3][0])}</b><span>${esc(COMPANY.stats[3][1])}</span></p><p>Building homes across Pune since ${COMPANY.established}.</p></div>
     </div>
   </section>
   <section class="wrap section">
@@ -406,8 +408,8 @@ function projectPage(slug) {
       </div>
       <div class="plan3d glass">
         <div>${icon('cube', 'ico ico--lg')}</div>
-        <div><h3>See layouts like these in 3D</h3><p class="muted">Our 3D Experience turns floor plans into a model buyers can walk through. The demo uses an illustrative tower; it can be built for ${esc(p.name)} from its drawings.</p></div>
-        <a class="btn btn--primary" href="#explore">Open 3D demo</a>
+        <div><h3>See layouts like these in 3D</h3><p class="muted">${p.explore3d ? `Walk through ${esc(p.name)} floor by floor and step inside any room.` : 'Our 3D Experience turns floor plans into a model you can walk through. Try it with Tejas Skyline.'}</p></div>
+        <a class="btn btn--primary" href="#explore">Open 3D Experience</a>
       </div>
     </div>
   </section>
@@ -430,7 +432,7 @@ function projectPage(slug) {
       <div>
         <h2 class="h2">Location &amp; Landmarks</h2>
         <p class="lead">${esc(p.name)} · ${esc(p.location)}</p>
-        <a class="btn btn--primary" href="${p.maps}" target="_blank" rel="noopener">${icon('map')} Open in Google Maps</a>
+        <a class="btn btn--primary" href="${p.maps}" target="_blank" rel="noopener">${icon('map')} ${esc(p.location)} on Google Maps</a>
       </div>
       <div class="map-card glass">${projectMap(PROJECTS, p.slug)}</div>
     </div>
@@ -438,7 +440,7 @@ function projectPage(slug) {
 
   <section class="wrap section">
     <div class="pcta">
-      <div><h2 class="h2">Interested in ${esc(p.name)}?</h2><p>Book a site visit or ask for the price sheet. Our team responds within 24 hours.</p></div>
+      <div><h2 class="h2">Interested in ${esc(p.name)}?</h2><p>Book a site visit or ask for the price sheet. We will call you back.</p></div>
       <div class="cta__actions">${enquire('Enquire Now', 'btn btn--white')}<a class="btn btn--outline-light" href="${PHONE_HREF}">${icon('phone')} ${esc(PHONE)}</a></div>
     </div>
   </section>
@@ -484,7 +486,7 @@ function about() {
   </section>
   <section class="wrap section">
     <div class="section-head"><h2 class="h2">Leadership</h2><a class="link" href="#team">Meet the team ${icon('right')}</a></div>
-    <div class="people people--4">${TEAM.management.map((m) => `<a class="person" href="#team"><img src="${asset(m.img)}" alt="${esc(m.name)}" loading="lazy"><strong>${esc(m.name)}</strong><span>${esc(m.role)}</span></a>`).join('')}</div>
+    <div class="people people--4">${TEAM.management.map((m) => `<a class="person" href="#team">${avatar(m.name)}<strong>${esc(m.name)}</strong><span>${esc(m.role)}</span></a>`).join('')}</div>
   </section>
   ${ctaBand()}`;
   return { html, title: 'About Us' };
@@ -495,12 +497,12 @@ function about() {
 // =====================================================================================
 function team() {
   const html = `
-  ${pageHead('Our Team', ['Meet the', 'Team Behind Saniket'], TEAM.intro)}
+  ${pageHead('Our Team', ['Meet the', 'people behind Tejas'], TEAM.intro)}
   <section class="wrap section">
     <h2 class="h2">Management Team</h2>
     <p class="muted">The leadership driving our vision forward.</p>
     <div class="people people--4">
-      ${TEAM.management.map((m, i) => `<button type="button" class="person" data-bio="${i}"><img src="${asset(m.img)}" alt="${esc(m.name)}" loading="lazy"><strong>${esc(m.name)}</strong><span>${esc(m.role)}</span><small>Click to know more</small></button>`).join('')}
+      ${TEAM.management.map((m, i) => `<button type="button" class="person" data-bio="${i}">${avatar(m.name)}<strong>${esc(m.name)}</strong><span>${esc(m.role)}</span><small>Click to know more</small></button>`).join('')}
     </div>
   </section>
   <section class="wrap section">
@@ -509,15 +511,15 @@ function team() {
   <section class="wrap section">
     <h2 class="h2">Our Team</h2>
     <p class="muted">Skilled professionals dedicated to excellence.</p>
-    <div class="people people--5">${TEAM.members.map(([n, r, im]) => `<div class="person person--sm"><img src="${asset(im)}" alt="${esc(n)}" loading="lazy"><strong>${esc(n)}</strong><span>${esc(r)}</span></div>`).join('')}</div>
+    <div class="people people--5">${TEAM.members.map(([n, r]) => `<div class="person person--sm">${avatar(n)}<strong>${esc(n)}</strong><span>${esc(r)}</span></div>`).join('')}</div>
   </section>
-  ${ctaBand('Want to Join Our Team?', "We're always looking for talented individuals who share our passion for building excellence.").replace('href="#projects">View Projects', 'href="#career">View Open Positions')}
+  ${ctaBand('Want to join us?', 'See our open roles and send us your CV.').replace('href="#projects">View Projects', 'href="#career">View Open Positions')}
   <dialog class="bio" id="bio"></dialog>`;
   const mount = (root) => {
     const dlg = $('#bio', root);
     $$('[data-bio]', root).forEach((b) => b.addEventListener('click', () => {
       const m = TEAM.management[Number(b.dataset.bio)];
-      dlg.innerHTML = `<div class="bio__in"><img src="${asset(m.img)}" alt="${esc(m.name)}"><div><h2 class="h2">${esc(m.name)}</h2><p class="kicker">${esc(m.role)}</p>${m.bio.map((t) => `<p>${esc(t)}</p>`).join('')}</div></div><button type="button" class="lightbox__close" aria-label="Close">×</button>`;
+      dlg.innerHTML = `<div class="bio__in">${avatar(m.name)}<div><h2 class="h2">${esc(m.name)}</h2><p class="kicker">${esc(m.role)}</p>${m.bio.map((t) => `<p>${esc(t)}</p>`).join('')}</div></div><button type="button" class="lightbox__close" aria-label="Close">×</button>`;
       $('.lightbox__close', dlg).onclick = () => dlg.close();
       dlg.showModal();
     }));
@@ -534,7 +536,7 @@ function redevelopment() {
   ${pageHead('Redevelopment', REDEVELOPMENT.title, '')}
   <section class="wrap section split">
     <div>${REDEVELOPMENT.text.map((t) => `<p class="lead">${esc(t)}</p>`).join('')}${enquire('Get In Touch', 'btn btn--primary')}</div>
-    <div class="split__img tilt"><img src="${asset('site-cover.webp')}" alt="Saniket Oasis, a modern landmark" loading="lazy"></div>
+    <div class="split__img tilt"><img src="${asset('heights-cover.jpg')}" alt="Tejas Heights" loading="lazy"></div>
   </section>
   <section class="band-dark">
     <div class="wrap section">
@@ -544,15 +546,15 @@ function redevelopment() {
     </div>
   </section>
   <section class="wrap section">
-    <h2 class="h2 center">Why Choose Saniket Builders for Redevelopment?</h2>
-    <p class="muted center">Trusted expertise for transforming your living spaces.</p>
+    <h2 class="h2 center">Why societies choose Tejas</h2>
+    <p class="muted center">What we bring to every redevelopment.</p>
     <div class="values values--4">${REDEVELOPMENT.why.map(([k, t, d]) => `<article class="value glass">${icon(k, 'ico ico--lg')}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>
   </section>
   <section class="wrap">${statsStrip()}</section>
   <section class="wrap section">
     <div class="cta glass">
-      <div><h2 class="h2">Ready to Transform Your Space?</h2><p class="muted">Let's discuss how we can revitalize your property with our expertise in redevelopment.</p></div>
-      <div class="cta__actions">${enquire('Start a Consultation →', 'btn btn--primary')}</div>
+      <div><h2 class="h2">Thinking about redevelopment?</h2><p class="muted">Tell us about your society and we will share what is possible.</p></div>
+      <div class="cta__actions">${enquire('Talk to our team →', 'btn btn--primary')}</div>
     </div>
   </section>`;
   return { html, title: 'Redevelopment' };
@@ -564,7 +566,7 @@ function redevelopment() {
 function career() {
   const depts = ['All', ...new Set(CAREER.jobs.map((j) => j[1]))];
   const html = `
-  ${pageHead('Careers at Saniket', CAREER.title, CAREER.text)}
+  ${pageHead('Careers', CAREER.title, CAREER.text)}
   <section class="wrap section">
     <div class="values values--3">${CAREER.values.map(([k, t, d]) => `<article class="value glass">${icon(k, 'ico ico--lg')}<h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div>
   </section>
@@ -578,7 +580,7 @@ function career() {
           <summary><span><small>${esc(d)}</small><strong>${esc(t)}</strong></span><span class="job__meta"><em>Full-time</em><em>${icon('pin')} ${esc(loc)}</em><em>${esc(exp)}</em></span></summary>
           <p>${esc(desc)}</p>
           <a class="btn btn--primary" href="mailto:${EMAIL}?subject=${encodeURIComponent('Application: ' + t)}">Apply Now</a>
-          <span class="tiny muted">or email your CV to ${EMAIL}</span>
+          <span class="tiny muted">Sample listing for this demo</span>
         </details>`).join('')}
       <div class="job glass job--general"><div><strong>General Application</strong><p class="muted">Don't see your role? Send us your CV and we'll be in touch.</p></div><a class="btn btn--ghost" href="mailto:${EMAIL}?subject=General%20Application">Send CV</a></div>
     </div>
@@ -608,7 +610,15 @@ function contact() {
       <h2 class="h2">Quick Enquiry</h2>
       <p class="muted">Fill out our enquiry form and our team will get back to you shortly.</p>
       <ul class="topics">${CONTACT.topics.map(([k, t, d]) => `<li>${icon(k)}<span><strong>${esc(t)}</strong><small>${esc(d)}</small></span></li>`).join('')}</ul>
-      ${enquire('Submit Enquiry →', 'btn btn--primary btn--block')}
+      <form class="qform" id="qform" novalidate>
+        <div class="qform__row"><label for="q-name">Name<input id="q-name" name="name" required autocomplete="name"></label>
+        <label for="q-phone">Phone<input id="q-phone" name="phone" type="tel" required autocomplete="tel"></label></div>
+        <label for="q-topic">Topic<select id="q-topic" name="topic">${CONTACT.topics.map(([, t]) => `<option>${esc(t)}</option>`).join('')}${PROJECTS.map((p) => `<option>${esc(p.name)}</option>`).join('')}</select></label>
+        <label for="q-msg">Message<textarea id="q-msg" name="message" rows="3" placeholder="Preferred visit date, questions…"></textarea></label>
+        <p class="qform__err" id="q-err" hidden>Please add your name and phone number.</p>
+        <button class="btn btn--primary btn--block" type="submit">Submit Enquiry →</button>
+        <p class="qform__ok" id="q-ok" role="status" hidden>Thanks, we have your request. (Demo: this form isn't connected to anything yet.)</p>
+      </form>
     </div>
     <div class="card glass">
       <h2 class="h2">Office Hours</h2>
@@ -623,7 +633,19 @@ function contact() {
     <div>${CONTACT.faqs.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>
   </section>
   ${emiBlock()}`;
-  return { html, title: 'Contact', mount: mountEmi };
+  const mount = (root) => {
+    mountEmi(root);
+    const f = $('#qform', root);
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ok = f.name.value.trim() && f.phone.value.trim();
+      $('#q-err', root).hidden = !!ok;
+      if (!ok) return;
+      f.reset();
+      $('#q-ok', root).hidden = false;
+    });
+  };
+  return { html, title: 'Contact', mount };
 }
 
 export const PAGES = { home, projects, about, team, redevelopment, career, contact };

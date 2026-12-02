@@ -1,8 +1,10 @@
 import './style.css';
 import './site.css';
 import { pageFor, icon } from './pages.js';
-import { COMPANY, ENQUIRY_URL, PHONE, PHONE_HREF, EMAIL, PROJECTS, asset } from './data/saniket.js';
+import { COMPANY, ENQUIRY_URL, PHONE, PHONE_HREF, EMAIL, PROJECTS, logo } from './data/company.js';
 import { $, $$, esc } from './ui/dom.js';
+
+$('#brand-logo').innerHTML = logo('brand__logo');
 
 // ---------------------------------------------------------------------------
 // Router
@@ -45,15 +47,15 @@ async function route() {
   const p = make();
   page.innerHTML = p.html;
   p.mount?.(page);
-  document.title = p.title === 'Home' ? `${COMPANY.name} | Constructing Happiness` : `${p.title} | ${COMPANY.name}`;
+  document.title = p.title === 'Home' ? `${COMPANY.name} | Building Brighter Homes` : `${p.title} | ${COMPANY.name}`;
   window.scrollTo(0, 0);
 }
 
-// ----- Footer (as on saniket.com, plus project links) -------------------------
+// ----- Footer -----------------------------------------------------------------
 footer.innerHTML = `
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <img src="${asset('site-logosvg.svg')}" alt="Saniket" class="footer__logo" width="140" height="96">
+      ${logo('footer__logo')}
       <p>${esc(COMPANY.footerLine)}</p>
     </div>
     <div><h3>Quick Links</h3><ul>
@@ -64,11 +66,11 @@ footer.innerHTML = `
       <li>${icon('pin')}${esc(COMPANY.address)}</li>
       <li>${icon('phone')}<a href="${PHONE_HREF}">${esc(PHONE)}</a></li>
       <li>${icon('mail')}<a href="mailto:${EMAIL}">${esc(EMAIL)}</a></li></ul></div>
-    <div><h3>Enquiry</h3><a class="btn btn--accent" href="${ENQUIRY_URL}" target="_blank" rel="noopener">Enquire Now</a></div>
+    <div><h3>Enquiry</h3><a class="btn btn--accent" href="${ENQUIRY_URL}">Enquire Now</a></div>
   </div>
   <div class="wrap footer__legal">
     <span>© ${new Date().getFullYear()} ${esc(COMPANY.name)}. All rights reserved.</span>
-    <span class="iso">${esc(COMPANY.certification)} · Engineering Precision</span>
+    <span>Demo site · Tejas Builders is fictional; projects, people and prices are samples</span>
   </div>`;
 
 // ----- Mobile menu ------------------------------------------------------------

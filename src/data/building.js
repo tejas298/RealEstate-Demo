@@ -203,12 +203,12 @@ export const FLOORS = Array.from({ length: TOTAL_FLOORS }, (_, level) => {
 });
 
 export const BUILDING = {
-  name: 'Saniket 3D Experience',
-  tagline: 'Illustrative tower showing how buyers can explore a Saniket project floor by floor',
-  address: 'Concept demo · Pune',
-  developer: 'Saniket Builders',
+  name: 'Tejas Skyline',
+  tagline: 'Two homes per floor, a rooftop pool, and every room open to explore in 3D',
+  address: 'Baner, Pune',
+  developer: 'Tejas Builders',
   possession: 'Sample',
-  status: 'Concept demo · sample data',
+  status: 'Ongoing · sample data',
   approvals: 'Illustrative model with sample prices and availability',
   floors: FLOORS,
   amenities: [
